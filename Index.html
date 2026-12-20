@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan — the extended cut</title>
+<meta name="description" content="The bit that didn't fit in the bio.">
+<meta property="og:title" content="Nathan — the extended cut">
+<meta property="og:description" content="The bit that didn't fit in the bio.">
+<meta name="theme-color" content="#0d0b12">
+<style>
+/* ========= EDIT ME: colours live here ========= */
+:root{
+  --bg:#0d0b12;
+  --surface:#17141f;
+  --surface-2:#211d2d;
+  --line:rgba(255,255,255,.09);
+  --text:#f4f1f7;
+  --muted:#a39fb0;
+  --accent:#ff4d6d;
+  --accent-2:#ff9966;
+  --good:#4ade80;
+  --bad:#fb7185;
+  --radius:18px;
+  --max:620px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60vw 60vw at 15% -5%, rgba(255,77,109,.16), transparent 60%),
+    radial-gradient(50vw 50vw at 95% 10%, rgba(255,153,102,.10), transparent 60%);
+}
+.wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:68px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(1.5rem,5.5vw,2rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.eyebrow{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+
+/* ================= HERO ================= */
+.hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 48px}
+.hero h1{
+  font-size:clamp(2.6rem,12vw,4.4rem);line-height:.95;letter-spacing:-.045em;font-weight:800;
+  background:linear-gradient(135deg,var(--text) 20%,var(--accent) 75%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lede{font-size:1.1rem;color:var(--muted);margin-top:18px;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:.8rem;padding:7px 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.scroll-cue{margin-top:46px;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite;margin-left:6px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ================= SWIPE DECK ================= */
+.deck{position:relative;height:420px;margin:8px auto 0;max-width:340px;touch-action:none}
+.card{
+  position:absolute;inset:0;background:linear-gradient(170deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 22px 50px -18px rgba(0,0,0,.8);will-change:transform,opacity;cursor:grab;user-select:none;
+}
+.card:active{cursor:grabbing}
+.card .num{font-size:.72rem;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:16px}
+.card .body{font-size:1.32rem;line-height:1.35;letter-spacing:-.015em;font-weight:600}
+.stamp{position:absolute;top:24px;font-size:.85rem;font-weight:800;letter-spacing:.14em;padding:7px 14px;border-radius:9px;border:2.5px solid;opacity:0;transition:opacity .12s}
+.stamp.yes{left:22px;color:var(--good);border-color:var(--good);transform:rotate(-14deg)}
+.stamp.no{right:22px;color:var(--bad);border-color:var(--bad);transform:rotate(14deg)}
+.deck-controls{display:flex;gap:16px;justify-content:center;margin-top:26px}
+.btn-round{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}
+.btn-round:hover{transform:scale(1.08)}
+.btn-round.no:hover{background:rgba(251,113,133,.16)}
+.btn-round.yes:hover{background:rgba(74,222,128,.16)}
+.deck-done{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px;background:linear-gradient(170deg,rgba(255,77,109,.18),var(--surface));border:1px solid rgba(255,77,109,.35);border-radius:var(--radius)}
+.deck-done.show{display:flex;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.deck-done h3{font-size:2rem;letter-spacing:-.03em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.deck-done p{color:var(--muted);font-size:.95rem;max-width:26ch}
+
+/* ================= FLAGS ================= */
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab{flex:1;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .18s;font-family:inherit}
+.tab.active{background:var(--surface-2);color:var(--text);border-color:rgba(255,255,255,.2)}
+.flag-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.flag-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:13px;font-size:.95rem;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.flag-list li::before{content:"✓";color:var(--good);font-weight:800;flex-shrink:0}
+.flag-list.red li::before{content:"✗";color:var(--bad)}
+
+/* ================= STATS ================= */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat .n{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.35}
+
+/* ================= QUIZ ================= */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.q-progress{height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.q-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s}
+.q-text{font-size:1.15rem;font-weight:600;letter-spacing:-.015em;margin-bottom:18px;line-height:1.35}
+.q-opts{display:flex;flex-direction:column;gap:9px}
+.q-opt{text-align:left;padding:14px 16px;border-radius:12px;font-size:.95rem;cursor:pointer;background:var(--surface-2);border:1px solid var(--line);color:var(--text);transition:all .15s;font-family:inherit;line-height:1.4}
+.q-opt:hover{border-color:var(--accent);transform:translateX(3px)}
+.q-result{text-align:center;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.q-result .score{font-size:3.2rem;font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.q-result h3{font-size:1.25rem;margin:6px 0 8px;letter-spacing:-.02em}
+.q-result p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+
+/* ================= FAQ ================= */
+.faq{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{padding:17px 20px;cursor:pointer;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.3rem;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 20px 18px;color:var(--muted);font-size:.93rem}
+
+/* ================= THE ASK (stepped flow) ================= */
+.ask{
+  background:linear-gradient(170deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 24px;min-height:360px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;text-align:center;
+}
+.ask-step{animation:stepIn .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.ask h3{font-size:clamp(1.35rem,5.5vw,1.75rem);letter-spacing:-.025em;line-height:1.25;margin-bottom:10px}
+.ask .ask-sub{color:var(--muted);font-size:.95rem;margin-bottom:24px;max-width:30ch;margin-left:auto;margin-right:auto}
+.ask .emoji{font-size:2.6rem;display:block;margin-bottom:14px;animation:bob 2.4s ease-in-out infinite}
+
+.ask-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;font-size:1rem;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#1a0a10;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 30px -10px rgba(255,77,109,.6);border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,77,109,.7)}
+.btn-yes{background:linear-gradient(120deg,#4ade80,#22c55e);color:#07210f;box-shadow:0 10px 30px -10px rgba(74,222,128,.55);transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
+.btn-no{
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line);box-shadow:none;
+  transition:transform .22s cubic-bezier(.3,1.3,.4,1), opacity .22s;
+}
+.btn-no:hover{transform:none;box-shadow:none}
+
+/* option grid — date type / location */
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px}
+.opt{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 12px;cursor:pointer;font-family:inherit;color:var(--text);
+  font-size:.92rem;font-weight:600;line-height:1.3;transition:all .16s;
+}
+.opt:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--surface-2)}
+.opt .oe{display:block;font-size:1.5rem;margin-bottom:7px}
+
+.ask input[type=text]{
+  width:100%;padding:15px 17px;border-radius:13px;background:var(--surface);
+  border:1px solid var(--line);color:var(--text);font-size:1rem;font-family:inherit;margin-bottom:14px;
+}
+.ask input[type=text]:focus{outline:none;border-color:var(--accent)}
+
+.summary{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:18px 0}
+.summary div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.summary div:last-child{border-bottom:0}
+.summary span:first-child{color:var(--muted)}
+.summary span:last-child{font-weight:600;text-align:right}
+.tiny{font-size:.8rem;color:var(--muted);margin-top:14px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);transition:all .3s}
+.dots i.on{background:var(--accent);border-color:var(--accent);width:18px;border-radius:99px}
+.heart{position:fixed;pointer-events:none;z-index:50;font-size:22px;animation:float 2.6s ease-out forwards}
+@keyframes float{0%{opacity:1;transform:translateY(0) scale(.6) rotate(0)}100%{opacity:0;transform:translateY(-62vh) scale(1.25) rotate(28deg)}}
+
+footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+@media(max-width:400px){.deck{height:390px}.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero wrap">
+  <div class="eyebrow">You clicked the link</div>
+  <h1>Hi, I'm<br>Nathan.</h1>
+  <p class="lede">Six photos and 300 characters wasn't enough, so I bought a domain. This is the extended cut.</p>
+  <div class="chips">
+    <span class="chip">Aberdeen</span>
+    <span class="chip">Computing student</span>
+    <span class="chip">Gym · football · cars</span>
+    <span class="chip">Will make you a playlist</span>
+  </div>
+  <div class="scroll-cue">Keep going<span>↓</span></div>
+</header>
+
+<!-- ===================== SWIPE DECK ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Round two</div>
+  <h2>Swipe on the details</h2>
+  <p class="sub">You've already done it once. Muscle memory. Drag the card or use the buttons.</p>
+  <div class="deck" id="deck">
+    <div class="deck-done" id="deckDone">
+      <h3>It's a match</h3>
+      <p>Statistically inevitable. There was only one button that did anything.</p>
+      <button class="btn" id="deckReset" style="padding:11px 22px;font-size:.9rem">Go again</button>
+    </div>
+  </div>
+  <div class="deck-controls" id="deckControls">
+    <button class="btn-round no" id="btnNope" aria-label="Nope">✕</button>
+    <button class="btn-round yes" id="btnLike" aria-label="Like">♥</button>
+  </div>
+</section>
+
+<!-- ===================== FLAGS ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Full disclosure</div>
+  <h2>Flags, both colours</h2>
+  <p class="sub">Presented without defence.</p>
+  <div class="tabs">
+    <button class="tab active" data-flag="green">Green flags</button>
+    <button class="tab" data-flag="red">Red flags</button>
+  </div>
+  <ul class="flag-list" id="flagList"></ul>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="wrap">
+  <div class="eyebrow">By the numbers</div>
+  <h2>Hard data</h2>
+  <p class="sub">Unverified. Mostly accurate.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">4×</div><div class="l">Gym sessions a week. I won't mention it. I just did.</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">Plants I've successfully kept alive</div></div>
+    <div class="stat"><div class="n">3am</div><div class="l">When I'll be awake for the UFC main card</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Pan. I use it for everything.</div></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Interactive bit</div>
+  <h2>Compatibility test</h2>
+  <p class="sub">Scientifically meaningless. Four questions.</p>
+  <div class="quiz" id="quiz">
+    <div class="q-progress"><i id="qBar"></i></div>
+    <div id="qBody"></div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Anticipated questions</div>
+  <h2>FAQ</h2>
+  <p class="sub">Asked by nobody so far.</p>
+  <div class="faq">
+    <details open><summary>Did you actually build this?</summary><p>Yes. Hand-written HTML and CSS, hosted on GitHub Pages, domain bought specifically for this. The effort-to-payoff ratio is genuinely upsetting.</p></details>
+    <details><summary>Is this a red flag in itself?</summary><p>Almost certainly. It's at least an interesting one.</p></details>
+    <details><summary>Are you like this in person?</summary><p>Slightly less. There's no scroll bar and I can't edit what I say afterwards.</p></details>
+    <details><summary>What's the catch?</summary><p>I'll talk about football for longer than you'd like, and I will point out a nice car mid-sentence. That's the whole catch.</p></details>
+  </div>
+</section>
+
+<!-- ===================== THE ASK ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Right then</div>
+  <h2>The actual point of this</h2>
+  <p class="sub">You've scrolled this far. May as well.</p>
+  <div class="dots" id="dots"></div>
+  <div class="ask" id="ask"></div>
+</section>
+
+<footer class="wrap">
+  <p>thenathan.co.uk · built by hand, for no good reason</p>
+</footer>
+
+<script>
+/* =========================================================
+   EDIT ME — all the words live in here.
+   ========================================================= */
+const CARDS = [
+  "I'm a computing student. Yes, I'll fix your laptop. No, I won't look happy about it.",
+  "I built an entire website rather than write a better bio. Make of that what you will.",
+  "Gym four times a week. I've mentioned it twice already on this page.",
+  "I have strong football opinions and absolutely no filter about sharing them.",
+  "I'll point at a nice car mid-conversation. It's involuntary. Sorry in advance.",
+  "My Spotify Wrapped is a genuine liability and you will never be shown it.",
+  "I'll put a film on and then talk through the entire first twenty minutes.",
+  "I own one pan. It has cooked everything I've ever made."
+];
+const FLAGS = {
+  green:["Texts back. Same day, usually.","Will drive you places without being asked twice.","Makes the playlist. It's a good playlist.","Remembers your coffee order after one go.","Owns a domain name. Clearly commits to a bit."],
+  red:["Will explain something you didn't ask about.","Gym shorts in six colours. Same shorts.","Says 'one more episode' and means four.","Three hours of football talk, minimum, on a matchday.","Built this instead of doing coursework."]
+};
+const QUESTIONS = [
+  { q:"It's 3am and the UFC main card is on. You:", a:[["Already watching",2],["Asleep, but supportive",1],["Absolutely not",0]] },
+  { q:"Ideal Saturday?", a:[["Gym, then food, then nothing",2],["Out out",1],["Don't speak to me until noon",2]] },
+  { q:"I send you a 14-track playlist unprompted. Reaction?", a:[["Listen to all of it",2],["Save it, listen to three",1],["Block",0]] },
+  { q:"Be honest — how is this website?", a:[["Unhinged, in a good way",2],["Trying too hard",1],["I respect the commitment",2]] }
+];
+const RESULTS = [
+  { min:7, t:"Dangerously compatible", d:"This is either a great sign or a serious warning. Only one way to find out." },
+  { min:4, t:"Promising", d:"Enough overlap to be worth a coffee. Low risk, decent upside." },
+  { min:0, t:"Opposites, then", d:"Honestly? Could be the best version of this. I'd be very interested." }
+];
+
+/* ---- THE ASK: edit these ---- */
+const NO_LABELS = ["No","You sure?","Really?","Think about it","Last chance","It's moving, isn't it","Fine, one more","Please"];
+const DATE_TYPES = [
+  {e:"☕",t:"Coffee"},{e:"🍝",t:"Food somewhere"},
+  {e:"🎬",t:"Cinema"},{e:"🚗",t:"Drive, no plan"},
+  {e:"🚶",t:"Walk and talk"},{e:"🎲",t:"You pick"}
+];
+const WHENS = [
+  {e:"⚡",t:"This week"},{e:"📅",t:"The weekend"},
+  {e:"🤷",t:"Whenever you're free"},{e:"🎁",t:"Surprise me"}
+];
+/* Put your email here so the final step can open a prefilled message.
+   Leave as "" to show the copy-to-clipboard version instead. */
+const MY_EMAIL = "";
+
+/* ================= SWIPE DECK ================= */
+const deck=document.getElementById('deck'),done=document.getElementById('deckDone');
+let order=[];
+function buildDeck(){
+  deck.querySelectorAll('.card').forEach(c=>c.remove());
+  done.classList.remove('show');
+  document.getElementById('deckControls').style.visibility='visible';
+  order=[];
+  CARDS.forEach((txt,i)=>{
+    const c=document.createElement('div');
+    c.className='card';
+    c.innerHTML=`<div class="num">${String(i+1).padStart(2,'0')} / ${String(CARDS.length).padStart(2,'0')}</div>
+      <div class="body">${txt}</div><div class="stamp yes">LIKE</div><div class="stamp no">NOPE</div>`;
+    deck.appendChild(c); order.push(c);
+  });
+  order.reverse(); layout();
+}
+function layout(){
+  order.forEach((c,i)=>{
+    const d=order.length-1-i;
+    c.style.zIndex=100+i;
+    c.style.transform=`translateY(${d*-7}px) scale(${1-d*.028})`;
+    c.style.opacity=d>2?0:1;
+    c.style.transition='transform .3s, opacity .3s';
+  });
+}
+function top(){ return order[order.length-1]; }
+function fly(dir){
+  const c=top(); if(!c) return;
+  c.style.transition='transform .45s cubic-bezier(.3,.8,.4,1), opacity .45s';
+  c.style.transform=`translate(${dir*460}px,-60px) rotate(${dir*28}deg)`;
+  c.style.opacity='0';
+  setTimeout(()=>c.remove(),460);
+  order.pop(); layout();
+  if(!order.length) setTimeout(()=>{
+    done.classList.add('show');
+    document.getElementById('deckControls').style.visibility='hidden';
+  },340);
+}
+let startX=0,dragging=false,active=null;
+deck.addEventListener('pointerdown',e=>{
+  active=top(); if(!active||!active.contains(e.target))return;
+  dragging=true;startX=e.clientX;
+  active.style.transition='none';active.setPointerCapture(e.pointerId);
+});
+deck.addEventListener('pointermove',e=>{
+  if(!dragging||!active)return;
+  const dx=e.clientX-startX;
+  active.style.transform=`translate(${dx}px,0) rotate(${dx*.06}deg)`;
+  active.querySelector('.stamp.yes').style.opacity = dx>45?Math.min(1,dx/130):0;
+  active.querySelector('.stamp.no').style.opacity  = dx<-45?Math.min(1,-dx/130):0;
+});
+deck.addEventListener('pointerup',e=>{
+  if(!dragging||!active)return; dragging=false;
+  const dx=e.clientX-startX;
+  if(Math.abs(dx)>95){ fly(dx>0?1:-1); }
+  else { active.style.transition='transform .3s'; layout();
+    active.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0); }
+  active=null;
+});
+document.getElementById('btnLike').onclick=()=>fly(1);
+document.getElementById('btnNope').onclick=()=>fly(-1);
+document.getElementById('deckReset').onclick=buildDeck;
+buildDeck();
+
+/* ================= FLAGS ================= */
+const flagList=document.getElementById('flagList');
+function renderFlags(kind){
+  flagList.className='flag-list'+(kind==='red'?' red':'');
+  flagList.innerHTML=FLAGS[kind].map((f,i)=>`<li style="animation-delay:${i*45}ms">${f}</li>`).join('');
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); renderFlags(t.dataset.flag);
+});
+renderFlags('green');
+
+/* ================= QUIZ ================= */
+const qBody=document.getElementById('qBody'),qBar=document.getElementById('qBar');
+let qi=0,score=0;
+function renderQ(){
+  if(qi>=QUESTIONS.length) return renderResult();
+  qBar.style.width=(qi/QUESTIONS.length*100)+'%';
+  const q=QUESTIONS[qi];
+  qBody.innerHTML=`<div class="q-text">${q.q}</div><div class="q-opts">`+
+    q.a.map(a=>`<button class="q-opt" data-p="${a[1]}">${a[0]}</button>`).join('')+`</div>`;
+  qBody.querySelectorAll('.q-opt').forEach(b=>b.onclick=()=>{score+=+b.dataset.p;qi++;renderQ();});
+}
+function renderResult(){
+  qBar.style.width='100%';
+  const max=QUESTIONS.length*2, pct=Math.round(score/max*100);
+  const r=RESULTS.find(r=>score>=r.min);
+  qBody.innerHTML=`<div class="q-result"><div class="score">${pct}%</div>
+    <h3>${r.t}</h3><p>${r.d}</p>
+    <button class="btn" id="qReset" style="padding:11px 22px;font-size:.9rem">Try again</button></div>`;
+  document.getElementById('qReset').onclick=()=>{qi=0;score=0;renderQ();};
+}
+renderQ();
+
+/* ================= THE ASK ================= */
+const ask=document.getElementById('ask'), dotsEl=document.getElementById('dots');
+const answers={type:'',when:'',contact:''};
+let step=0, noCount=0;
+const TOTAL=5;
+
+function dots(){
+  dotsEl.innerHTML=Array.from({length:TOTAL},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+}
+function go(n){ step=n; dots(); render(); }
+
+function hearts(){
+  for(let i=0;i<26;i++){
+    const h=document.createElement('div');
+    h.className='heart'; h.textContent=['❤️','💖','💘','✨'][i%4];
+    h.style.left=Math.random()*100+'vw';
+    h.style.top=(60+Math.random()*30)+'vh';
+    h.style.animationDelay=(Math.random()*.7)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3400);
+  }
+}
+
+function render(){
+  /* ---- 0: intro ---- */
+  if(step===0){
+    ask.innerHTML=`<div class="ask-step">
+      <span class="emoji">👋</span>
+      <h3>So listen.</h3>
+      <p class="ask-sub">I've been building up to something this whole page. Bear with me.</p>
+      <button class="btn" id="go1">What is it? →</button></div>`;
+    document.getElementById('go1').onclick=()=>go(1);
+  }
+
+  /* ---- 1: the question, with the escaping No ---- */
+  else if(step===1){
+    ask.innerHTML=`<div class="ask-step">
+      <span class="emoji">💭</span>
+      <h3>Do you want to go out sometime?</h3>
+      <p class="ask-sub">Take your time. One of these buttons is more cooperative than the other.</p>
+      <div class="ask-btns" id="btns">
+        <button class="btn btn-yes" id="yes">Yes 💖</button>
+        <button class="btn btn-no" id="no">No</button>
+      </div></div>`;
+    const yes=document.getElementById('yes'), no=document.getElementById('no');
+    const dodge=()=>{
+      noCount++;
+      no.textContent=NO_LABELS[Math.min(noCount,NO_LABELS.length-1)];
+      const dx=(Math.random()-.5)*210, dy=(Math.random()-.5)*110;
+      no.style.transform=`translate(${dx}px,${dy}px)`;
+      no.style.opacity=Math.max(.25,1-noCount*.1);
+      yes.style.transform=`scale(${Math.min(1.35,1+noCount*.055)})`;
+    };
+    no.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') dodge(); });
+    no.addEventListener('click',dodge);           /* touch devices */
+    yes.onclick=()=>{ hearts(); go(2); };
+  }
+
+  /* ---- 2: celebration ---- */
+  else if(step===2){
+    ask.innerHTML=`<div class="ask-step">
+      <span class="emoji">🎉</span>
+      <h3>Brilliant.</h3>
+      <p class="ask-sub">Genuinely did not plan past this point. Let's sort the details.</p>
+      <button class="btn" id="go3">Sort the details →</button></div>`;
+    document.getElementById('go3').onclick=()=>go(3);
+  }
+
+  /* ---- 3: date type ---- */
+  else if(step===3){
+    ask.innerHTML=`<div class="ask-step">
+      <h3>What kind of thing?</h3>
+      <p class="ask-sub">No wrong answer. There is a slightly better answer.</p>
+      <div class="opt-grid">${DATE_TYPES.map(d=>
+        `<button class="opt" data-v="${d.t}"><span class="oe">${d.e}</span>${d.t}</button>`).join('')}</div></div>`;
+    ask.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{answers.type=b.dataset.v;go(4);});
+  }
+
+  /* ---- 4: when ---- */
+  else if(step===4){
+    ask.innerHTML=`<div class="ask-step">
+      <h3>And when?</h3>
+      <p class="ask-sub">I'm flexible. Suspiciously flexible.</p>
+      <div class="opt-grid">${WHENS.map(d=>
+        `<button class="opt" data-v="${d.t}"><span class="oe">${d.e}</span>${d.t}</button>`).join('')}</div></div>`;
+    ask.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{answers.when=b.dataset.v;go(5);});
+  }
+
+  /* ---- 5: contact ---- */
+  else if(step===5){
+    ask.innerHTML=`<div class="ask-step">
+      <span class="emoji">📱</span>
+      <h3>How do I reach you?</h3>
+      <p class="ask-sub">Number, Instagram, carrier pigeon details, whatever.</p>
+      <input type="text" id="contact" placeholder="@you / 07…" autocomplete="off">
+      <button class="btn" id="send">Send it 💌</button></div>`;
+    const inp=document.getElementById('contact');
+    document.getElementById('send').onclick=()=>{
+      if(!inp.value.trim()){ inp.focus(); inp.style.borderColor='var(--accent)'; return; }
+      answers.contact=inp.value.trim(); hearts(); go(6);
+    };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('send').click(); });
+  }
+
+  /* ---- 6: summary ---- */
+  else {
+    dotsEl.innerHTML='';
+    const msg=`Date: ${answers.type}\nWhen: ${answers.when}\nReach me on: ${answers.contact}`;
+    const action = MY_EMAIL
+      ? `<a class="btn" href="mailto:${MY_EMAIL}?subject=${encodeURIComponent("I said yes")}&body=${encodeURIComponent(msg)}">Send it to me 💌</a>`
+      : `<button class="btn" id="copy">Copy this 📋</button>`;
+    ask.innerHTML=`<div class="ask-step">
+      <span class="emoji">✅</span>
+      <h3>Perfect.</h3>
+      <p class="ask-sub">That's the hard part done.</p>
+      <div class="summary">
+        <div><span>Plan</span><span>${answers.type}</span></div>
+        <div><span>When</span><span>${answers.when}</span></div>
+        <div><span>You</span><span>${answers.contact}</span></div>
+      </div>
+      ${action}
+      <p class="tiny">Fair warning: this website can't actually send anything. Screenshot it and send it to me — that's the bit I can't automate.</p>
+      </div>`;
+    const c=document.getElementById('copy');
+    if(c) c.onclick=()=>{ navigator.clipboard.writeText(msg); c.textContent='Copied ✓'; };
+  }
+}
+dots(); render();
+</script>
+</body>
+</html>
