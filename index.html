@@ -141,6 +141,25 @@ h2{font-size:clamp(1.5rem,5.5vw,2rem);letter-spacing:-.02em;line-height:1.15;mar
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{padding:0 20px 18px;color:var(--muted);font-size:.93rem}
 
+/* ================= HONOURABLE MENTIONS ================= */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mate{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  transition:transform .2s,border-color .2s}
+.mate:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.mate img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.mate .meta{padding:13px 13px 16px}
+.mate .award{font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);
+  font-weight:800;line-height:1.35;margin-bottom:7px}
+.mate .nm{font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.mate .real{font-size:.73rem;color:var(--muted);margin-bottom:8px}
+.mate .line{font-size:.79rem;color:var(--muted);line-height:1.45}
+@media(max-width:540px){
+  .board{grid-template-columns:1fr;gap:10px}
+  .mate{display:flex;align-items:stretch}
+  .mate img{width:116px;height:auto;aspect-ratio:auto;object-fit:cover;flex-shrink:0}
+  .mate .meta{padding:13px 15px}
+}
+
 /* ================= THE ASK (stepped flow) ================= */
 .ask{
   background:linear-gradient(170deg,var(--surface-2),var(--surface));
@@ -309,6 +328,42 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
     <details><summary>Is this a red flag in itself?</summary><p>Almost certainly. It's at least an interesting one, which is more than most profiles manage.</p></details>
     <details><summary>Are you like this in person?</summary><p>Slightly less. There's no scroll bar and I can't edit what I say afterwards.</p></details>
     <details><summary>What's the catch?</summary><p>Everton, mostly. I'll talk about football for longer than you'd like and almost none of it will be good news. Also I'm a bit performative, but I know I am, which I've decided counts as self-awareness.</p></details>
+  </div>
+</section>
+
+<!-- ===================== HONOURABLE MENTIONS ===================== -->
+<section class="wrap">
+  <div class="eyebrow">Supporting cast</div>
+  <h2>Honourable mentions</h2>
+  <p class="sub">Their idea, for the record. I'm in every one of these photos, which is the point.</p>
+  <div class="board">
+    <div class="mate">
+      <img src="img/mate-lexi.jpg" alt="Lexi" loading="lazy">
+      <div class="meta">
+        <div class="award">Longest-serving accomplice</div>
+        <div class="nm">Lexi</div>
+        <div class="real">also answers to Alex</div>
+        <div class="line">Has been pulling that exact face next to me for years. Knows far too much.</div>
+      </div>
+    </div>
+    <div class="mate">
+      <img src="img/mate-dogulous.jpg" alt="Dogulous" loading="lazy">
+      <div class="meta">
+        <div class="award">Chief instigator</div>
+        <div class="nm">Dogulous</div>
+        <div class="real">also answers to Murdo</div>
+        <div class="line">Nobody has used his real name in living memory. Responsible for most of the red flags.</div>
+      </div>
+    </div>
+    <div class="mate">
+      <img src="img/mate-llama.jpg" alt="Llama" loading="lazy">
+      <div class="meta">
+        <div class="award">The sensible one</div>
+        <div class="nm">Llama</div>
+        <div class="real">also answers to Callum</div>
+        <div class="line">Fully clothed in a photo where I am not. That's the whole character reference.</div>
+      </div>
+    </div>
   </div>
 </section>
 
