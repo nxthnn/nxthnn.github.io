@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathan — the extended cut</title>
 <meta name="description" content="The bit that didn't fit in the bio.">
-<meta property="og:title" content="Nathan — the extended cut">
-<meta property="og:description" content="The bit that didn't fit in the bio.">
 <meta name="theme-color" content="#0d0b12">
+
+<!-- ===== Link preview (Hinge, WhatsApp, iMessage, Discord) =====
+     These URLs must be absolute. Change them if the domain ever changes. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenathan.co.uk/">
+<meta property="og:title" content="Hi, I'm Nathan — the extended cut">
+<meta property="og:description" content="Six photos wasn't enough, so I bought a domain.">
+<meta property="og:image" content="https://thenathan.co.uk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hi, I'm Nathan — the extended cut">
+<meta name="twitter:description" content="Six photos wasn't enough, so I bought a domain.">
+<meta name="twitter:image" content="https://thenathan.co.uk/og.png">
 <style>
 /* ========= EDIT ME: colours live here ========= */
 :root{
@@ -175,6 +187,34 @@ h2{font-size:clamp(1.5rem,5.5vw,2rem);letter-spacing:-.02em;line-height:1.15;mar
 @keyframes float{0%{opacity:1;transform:translateY(0) scale(.6) rotate(0)}100%{opacity:0;transform:translateY(-62vh) scale(1.25) rotate(28deg)}}
 
 footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+footer .timer{display:block;margin-top:8px;opacity:.55;font-size:.76rem}
+
+/* ================= WEIRD STUFF ================= */
+.trail{position:fixed;pointer-events:none;z-index:60;font-size:14px;opacity:.9;animation:trailOut .9s ease-out forwards}
+@keyframes trailOut{to{opacity:0;transform:translateY(-26px) scale(.4) rotate(20deg)}}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);
+  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+  padding:14px 22px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:200;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.9);transition:transform .45s cubic-bezier(.2,1.3,.4,1);
+  max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-8px)} 40%,60%{transform:translateX(8px)}
+}
+.shake{animation:shake .55s}
+body.chaos{animation:hue 5s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+.secret{
+  display:none;margin-top:18px;padding:13px 17px;border-radius:13px;
+  background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.35);
+  font-size:.88rem;color:var(--text);
+}
+.secret.show{display:block;animation:fade .4s ease both}
 @media(max-width:400px){.deck{height:390px}.stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -184,8 +224,9 @@ footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.82rem
 <!-- ===================== HERO ===================== -->
 <header class="hero wrap">
   <div class="eyebrow">You clicked the link</div>
-  <h1>Hi, I'm<br>Nathan.</h1>
-  <p class="lede">Six photos and 300 characters wasn't enough, so I bought a domain. This is the extended cut.</p>
+  <h1 id="heroName" style="cursor:pointer">Hi, I'm<br>Nathan.</h1>
+  <p class="lede" id="lede">Six photos and 300 characters wasn't enough, so I bought a domain. This is the extended cut.</p>
+  <div class="secret" id="secret">You've now clicked my name five times. That's more attention than the website itself got. Noted, and frankly flattering.</div>
   <div class="chips">
     <span class="chip">Aberdeen</span>
     <span class="chip">Computing student</span>
@@ -273,7 +314,9 @@ footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.82rem
 
 <footer class="wrap">
   <p>thenathan.co.uk · built by hand, for no good reason</p>
+  <span class="timer" id="timer"></span>
 </footer>
+<div class="toast" id="toast"></div>
 
 <script>
 /* =========================================================
@@ -316,8 +359,14 @@ const WHENS = [
   {e:"⚡",t:"This week"},{e:"📅",t:"The weekend"},
   {e:"🤷",t:"Whenever you're free"},{e:"🎁",t:"Surprise me"}
 ];
-/* Put your email here so the final step can open a prefilled message.
-   Leave as "" to show the copy-to-clipboard version instead. */
+/* ---- WHERE THE ANSWERS GO ----
+   1. Sign up at formspree.io (free), create a form, it gives you an endpoint
+      that looks like  https://formspree.io/f/abcdwxyz
+   2. Paste JUST the code (abcdwxyz) below.
+   Leave it as "" and the final step falls back to copy-to-clipboard. */
+const FORMSPREE_ID = "";
+
+/* Optional fallback: your email, used only if FORMSPREE_ID is empty. */
 const MY_EMAIL = "";
 
 /* ================= SWIPE DECK ================= */
@@ -471,6 +520,8 @@ function render(){
       no.style.transform=`translate(${dx}px,${dy}px)`;
       no.style.opacity=Math.max(.25,1-noCount*.1);
       yes.style.transform=`scale(${Math.min(1.35,1+noCount*.055)})`;
+      if(noCount===4){ ask.classList.add('shake'); setTimeout(()=>ask.classList.remove('shake'),600); }
+      if(noCount===7) toast("It is never going to let you press it.");
     };
     no.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') dodge(); });
     no.addEventListener('click',dodge);           /* touch devices */
@@ -515,21 +566,46 @@ function render(){
       <p class="ask-sub">Number, Instagram, carrier pigeon details, whatever.</p>
       <input type="text" id="contact" placeholder="@you / 07…" autocomplete="off">
       <button class="btn" id="send">Send it 💌</button></div>`;
-    const inp=document.getElementById('contact');
-    document.getElementById('send').onclick=()=>{
+    const inp=document.getElementById('contact'), sendBtn=document.getElementById('send');
+    sendBtn.onclick=async()=>{
       if(!inp.value.trim()){ inp.focus(); inp.style.borderColor='var(--accent)'; return; }
-      answers.contact=inp.value.trim(); hearts(); go(6);
+      answers.contact=inp.value.trim();
+      if(FORMSPREE_ID){
+        sendBtn.textContent='Sending…'; sendBtn.disabled=true;
+        try{
+          const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify({
+              plan:answers.type, when:answers.when, contact:answers.contact,
+              _subject:'Someone said yes on thenathan.co.uk'
+            })
+          });
+          answers.sent = r.ok;
+        }catch(e){ answers.sent=false; }
+      }
+      hearts(); go(6);
     };
-    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('send').click(); });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') sendBtn.click(); });
   }
 
   /* ---- 6: summary ---- */
   else {
     dotsEl.innerHTML='';
     const msg=`Date: ${answers.type}\nWhen: ${answers.when}\nReach me on: ${answers.contact}`;
-    const action = MY_EMAIL
-      ? `<a class="btn" href="mailto:${MY_EMAIL}?subject=${encodeURIComponent("I said yes")}&body=${encodeURIComponent(msg)}">Send it to me 💌</a>`
-      : `<button class="btn" id="copy">Copy this 📋</button>`;
+    let action, note;
+    if(FORMSPREE_ID && answers.sent){
+      action=''; note="That's genuinely landed in my inbox. I'll be in touch embarrassingly quickly.";
+    } else if(FORMSPREE_ID && !answers.sent){
+      action=`<button class="btn" id="copy">Copy this 📋</button>`;
+      note="Something went wrong sending that, which is deeply on brand. Copy it and send it to me directly.";
+    } else if(MY_EMAIL){
+      action=`<a class="btn" href="mailto:${MY_EMAIL}?subject=${encodeURIComponent("I said yes")}&body=${encodeURIComponent(msg)}">Send it to me 💌</a>`;
+      note="That opens your email with the details already filled in.";
+    } else {
+      action=`<button class="btn" id="copy">Copy this 📋</button>`;
+      note="Fair warning: this website can't actually send anything. Screenshot it and send it to me — that's the bit I couldn't automate.";
+    }
     ask.innerHTML=`<div class="ask-step">
       <span class="emoji">✅</span>
       <h3>Perfect.</h3>
@@ -540,13 +616,102 @@ function render(){
         <div><span>You</span><span>${answers.contact}</span></div>
       </div>
       ${action}
-      <p class="tiny">Fair warning: this website can't actually send anything. Screenshot it and send it to me — that's the bit I can't automate.</p>
+      <p class="tiny">${note}</p>
       </div>`;
     const c=document.getElementById('copy');
     if(c) c.onclick=()=>{ navigator.clipboard.writeText(msg); c.textContent='Copied ✓'; };
+    toast('That took you '+fmt(Math.floor((Date.now()-T0)/1000))+'. Worth it.');
   }
 }
 dots(); render();
+
+/* =========================================================
+   WEIRD STUFF — all optional, delete any block freely
+   ========================================================= */
+const T0=Date.now();
+const fmt=s=> s<60 ? s+' seconds' : Math.floor(s/60)+'m '+(s%60)+'s';
+
+/* ---- toast ---- */
+let toastTimer;
+function toast(msg,ms=3800){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),ms);
+}
+
+/* ---- 1. time-aware opening line ---- */
+(()=>{
+  const h=new Date().getHours(), l=document.getElementById('lede');
+  if(h>=1&&h<5) l.textContent="It's the middle of the night and you're reading a stranger's website. No notes. Respect.";
+  else if(h>=5&&h<9) l.textContent="Up early. Either very impressive or you haven't been to bed. Both are fine.";
+  else if(h>=23) l.textContent="Late one. Six photos wasn't enough, so I bought a domain. This is the extended cut.";
+})();
+
+/* ---- 2. tab title when you leave ---- */
+const REAL_TITLE=document.title;
+const AWAY=["👀 where'd you go","come back","i'll wait","still here","this is fine"];
+let awayIdx=0, awayTimer;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    awayTimer=setInterval(()=>{
+      document.title=AWAY[awayIdx++%AWAY.length];
+    },1400);
+  } else {
+    clearInterval(awayTimer); document.title=REAL_TITLE; awayIdx=0;
+  }
+});
+
+/* ---- 3. heart cursor trail (desktop only) ---- */
+if(matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let last=0;
+  addEventListener('pointermove',e=>{
+    if(Date.now()-last<90) return; last=Date.now();
+    const t=document.createElement('div');
+    t.className='trail'; t.textContent=['♥','✦','♡'][Math.floor(Math.random()*3)];
+    t.style.left=e.clientX+'px'; t.style.top=e.clientY+'px';
+    t.style.color=Math.random()>.5?'#ff4d6d':'#ff9966';
+    document.body.appendChild(t); setTimeout(()=>t.remove(),950);
+  });
+}
+
+/* ---- 4. click my name five times ---- */
+(()=>{
+  let n=0;
+  document.getElementById('heroName').onclick=()=>{
+    n++;
+    if(n===5){ document.getElementById('secret').classList.add('show'); hearts(); }
+    else if(n<5) toast(['Hello.','Again?','Third time.','One more and something happens.'][n-1],1600);
+  };
+})();
+
+/* ---- 5. konami code → chaos mode ---- */
+(()=>{
+  const SEQ=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let i=0;
+  addEventListener('keydown',e=>{
+    i = (e.key.toLowerCase()===SEQ[i].toLowerCase() || e.key===SEQ[i]) ? i+1 : 0;
+    if(i===SEQ.length){
+      i=0; document.body.classList.toggle('chaos');
+      if(document.body.classList.contains('chaos')){ hearts(); toast('Chaos mode. You absolute nerd. Same.',5000); }
+      else toast('Back to normal. Probably wise.');
+    }
+  });
+})();
+
+/* ---- 6. one-time "leaving already?" nudge ---- */
+(()=>{
+  let fired=false;
+  document.addEventListener('mouseout',e=>{
+    if(fired||e.relatedTarget||e.clientY>20) return;
+    fired=true; toast("Leaving already? There's a whole bit at the bottom.",4500);
+  });
+})();
+
+/* ---- 7. how long you've been here ---- */
+setInterval(()=>{
+  const s=Math.floor((Date.now()-T0)/1000);
+  if(s>=12) document.getElementById('timer').textContent='you have been here '+fmt(s);
+},1000);
 </script>
 </body>
 </html>
