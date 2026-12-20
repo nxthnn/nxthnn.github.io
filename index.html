@@ -71,7 +71,7 @@ h2{font-size:clamp(1.5rem,5.5vw,2rem);letter-spacing:-.02em;line-height:1.15;mar
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ================= SWIPE DECK ================= */
-.deck{position:relative;height:420px;margin:8px auto 0;max-width:340px;touch-action:none}
+.deck{position:relative;height:468px;margin:8px auto 0;max-width:340px;touch-action:none}
 .card{
   position:absolute;inset:0;background:linear-gradient(170deg,var(--surface-2),var(--surface));
   border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
@@ -79,7 +79,14 @@ h2{font-size:clamp(1.5rem,5.5vw,2rem);letter-spacing:-.02em;line-height:1.15;mar
   box-shadow:0 22px 50px -18px rgba(0,0,0,.8);will-change:transform,opacity;cursor:grab;user-select:none;
 }
 .card:active{cursor:grabbing}
+.card.has-img{justify-content:flex-start;padding:16px 16px 22px}
+.card .shot{width:100%;height:188px;object-fit:cover;border-radius:12px;margin-bottom:16px;
+  background:var(--surface);pointer-events:none;-webkit-user-drag:none;}
 .card .num{font-size:.72rem;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:16px}
+.card.has-img .num{margin-bottom:9px;padding:0 6px}
+.card.has-img .body{font-size:1.08rem;padding:0 6px}
+.portrait{width:132px;height:166px;object-fit:cover;border-radius:18px;margin-bottom:24px;
+  border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.85)}
 .card .body{font-size:1.32rem;line-height:1.35;letter-spacing:-.015em;font-weight:600}
 .stamp{position:absolute;top:24px;font-size:.85rem;font-weight:800;letter-spacing:.14em;padding:7px 14px;border-radius:9px;border:2.5px solid;opacity:0;transition:opacity .12s}
 .stamp.yes{left:22px;color:var(--good);border-color:var(--good);transform:rotate(-14deg)}
@@ -215,7 +222,7 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
   font-size:.88rem;color:var(--text);
 }
 .secret.show{display:block;animation:fade .4s ease both}
-@media(max-width:400px){.deck{height:390px}.stats{grid-template-columns:1fr}}
+@media(max-width:400px){.deck{height:440px}.stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -223,15 +230,16 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
 
 <!-- ===================== HERO ===================== -->
 <header class="hero wrap">
+  <img class="portrait" src="img/hero.jpg" alt="Nathan" width="132" height="166">
   <div class="eyebrow">You clicked the link</div>
   <h1 id="heroName" style="cursor:pointer">Hi, I'm<br>Nathan.</h1>
   <p class="lede" id="lede">Six photos and 300 characters wasn't enough, so I bought a domain. This is the extended cut.</p>
   <div class="secret" id="secret">You've now clicked my name five times. That's more attention than the website itself got. Noted, and frankly flattering.</div>
   <div class="chips">
-    <span class="chip">Aberdeen</span>
-    <span class="chip">Computing student</span>
-    <span class="chip">Gym · football · cars</span>
-    <span class="chip">Will make you a playlist</span>
+    <span class="chip">20 · Aberdeen</span>
+    <span class="chip">Computing Science</span>
+    <span class="chip">Everton, regrettably</span>
+    <span class="chip">Grand Champion at a video game</span>
   </div>
   <div class="scroll-cue">Keep going<span>↓</span></div>
 </header>
@@ -272,10 +280,10 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
   <h2>Hard data</h2>
   <p class="sub">Unverified. Mostly accurate.</p>
   <div class="stats">
-    <div class="stat"><div class="n">4×</div><div class="l">Gym sessions a week. I won't mention it. I just did.</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">Plants I've successfully kept alive</div></div>
-    <div class="stat"><div class="n">3am</div><div class="l">When I'll be awake for the UFC main card</div></div>
-    <div class="stat"><div class="n">1</div><div class="l">Pan. I use it for everything.</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">Trophies Everton have won in my lifetime</div></div>
+    <div class="stat"><div class="n">GC2</div><div class="l">Meaningless to you. Enormous to me.</div></div>
+    <div class="stat"><div class="n">1994</div><div class="l">The year my music taste stopped developing</div></div>
+    <div class="stat"><div class="n">3am</div><div class="l">Realistic bedtime when there's a card on</div></div>
   </div>
 </section>
 
@@ -297,9 +305,10 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
   <p class="sub">Asked by nobody so far.</p>
   <div class="faq">
     <details open><summary>Did you actually build this?</summary><p>Yes. Hand-written HTML and CSS, hosted on GitHub Pages, domain bought specifically for this. The effort-to-payoff ratio is genuinely upsetting.</p></details>
-    <details><summary>Is this a red flag in itself?</summary><p>Almost certainly. It's at least an interesting one.</p></details>
+    <details><summary>Anime, though?</summary><p>Anime, though. I've put it near the top on purpose. If it's a problem, better we both know now rather than forty minutes into a coffee.</p></details>
+    <details><summary>Is this a red flag in itself?</summary><p>Almost certainly. It's at least an interesting one, which is more than most profiles manage.</p></details>
     <details><summary>Are you like this in person?</summary><p>Slightly less. There's no scroll bar and I can't edit what I say afterwards.</p></details>
-    <details><summary>What's the catch?</summary><p>I'll talk about football for longer than you'd like, and I will point out a nice car mid-sentence. That's the whole catch.</p></details>
+    <details><summary>What's the catch?</summary><p>Everton, mostly. I'll talk about football for longer than you'd like and almost none of it will be good news. Also I'm a bit performative, but I know I am, which I've decided counts as self-awareness.</p></details>
   </div>
 </section>
 
@@ -323,37 +332,54 @@ body.chaos .card,body.chaos .ask,body.chaos .stat{animation:wobble 3.4s ease-in-
    EDIT ME — all the words live in here.
    ========================================================= */
 const CARDS = [
-  "I'm a computing student. Yes, I'll fix your laptop. No, I won't look happy about it.",
-  "I built an entire website rather than write a better bio. Make of that what you will.",
-  "Gym four times a week. I've mentioned it twice already on this page.",
-  "I have strong football opinions and absolutely no filter about sharing them.",
-  "I'll point at a nice car mid-conversation. It's involuntary. Sorry in advance.",
-  "My Spotify Wrapped is a genuine liability and you will never be shown it.",
-  "I'll put a film on and then talk through the entire first twenty minutes.",
-  "I own one pan. It has cooked everything I've ever made."
+  {t:"20, Computing Science. Yes I'll fix your laptop. No, I won't look happy about it.", img:"work.jpg"},
+  {t:"Everton fan. I've made peace with the fact that joy is seasonal and the season hasn't started.", img:"everton.jpg"},
+  {t:"Gym's a big one. Some of my numbers are genuinely good. The others we don't discuss.", img:"gym.jpg"},
+  {t:"This is the dog. She is the best thing on this website and we both know it.", img:"dog.jpg"},
+  {t:"I built an entire website instead of writing a better bio. Make of that what you will."},
+  {t:"Grand Champion at Rocket League. I'm aware that isn't the flex I want it to be. Saying it anyway."},
+  {t:"My music is grunge and emo, almost exclusively. I peaked emotionally in 1994 and I've accepted it."},
+  {t:"I'm told I'm a lot at Christmas parties. Photographic evidence attached.", img:"mates.jpg"},
+  {t:"I'll watch Whiplash for the ninth time and still get tense about a drum solo."},
+  {t:"I watch anime. Putting that here rather than letting you find out in month three."},
+  {t:"I know UFC fighters you have never heard of and I will bring them up unprompted."},
+  {t:"My mates have strong opinions about my height. I'm not relaying them.", img:"thumbs.jpg"}
 ];
 const FLAGS = {
-  green:["Texts back. Same day, usually.","Will drive you places without being asked twice.","Makes the playlist. It's a good playlist.","Remembers your coffee order after one go.","Owns a domain name. Clearly commits to a bit."],
-  red:["Will explain something you didn't ask about.","Gym shorts in six colours. Same shorts.","Says 'one more episode' and means four.","Three hours of football talk, minimum, on a matchday.","Built this instead of doing coursework."]
+  green:[
+    "Texts back. Same day, usually.",
+    "Makes the playlist. It's a good playlist. It is also quite sad.",
+    "Remembers your coffee order after one go.",
+    "Grand Champion at something. The commitment is clearly there, just badly allocated.",
+    "Bought an entire domain for a bit. Follows through, if nothing else."
+  ],
+  red:[
+    "Performative. I know I am. I'm doing it on purpose, which is arguably worse.",
+    "Everton. It's less a football team and more a long-term condition.",
+    "Will explain an anime plot you did not ask about.",
+    "Says 'one more game' and means five.",
+    "Built this instead of doing coursework."
+  ]
 };
 const QUESTIONS = [
-  { q:"It's 3am and the UFC main card is on. You:", a:[["Already watching",2],["Asleep, but supportive",1],["Absolutely not",0]] },
-  { q:"Ideal Saturday?", a:[["Gym, then food, then nothing",2],["Out out",1],["Don't speak to me until noon",2]] },
-  { q:"I send you a 14-track playlist unprompted. Reaction?", a:[["Listen to all of it",2],["Save it, listen to three",1],["Block",0]] },
-  { q:"Be honest — how is this website?", a:[["Unhinged, in a good way",2],["Trying too hard",1],["I respect the commitment",2]] }
+  { q:"I tell you I'm Grand Champion at Rocket League. Honest reaction?", a:[["Genuinely impressed",2],["No idea what that means, but well done",2],["That's the red flag",1]] },
+  { q:"I put Whiplash on for the ninth time. You:", a:[["Let him cook",2],["Pick literally anything else",1],["Is that the drumming one?",2]] },
+  { q:"I mention, carefully, that I watch anime.", a:[["Same, actually",2],["Fine. Not my thing.",1],["Deal breaker",0]] },
+  { q:"It's 3am and there's a card on. You:", a:[["Already watching",2],["Asleep, but supportive",2],["Absolutely not",1]] },
+  { q:"Be honest — how is this website?", a:[["Unhinged, in a good way",2],["Trying far too hard",1],["I respect the commitment",2]] }
 ];
 const RESULTS = [
-  { min:7, t:"Dangerously compatible", d:"This is either a great sign or a serious warning. Only one way to find out." },
-  { min:4, t:"Promising", d:"Enough overlap to be worth a coffee. Low risk, decent upside." },
-  { min:0, t:"Opposites, then", d:"Honestly? Could be the best version of this. I'd be very interested." }
+  { min:8, t:"Worryingly compatible", d:"This is either an excellent sign or a serious warning. One way to find out." },
+  { min:5, t:"Promising", d:"Enough overlap to justify a coffee. Low risk, decent upside." },
+  { min:0, t:"Opposites, then", d:"Honestly? Might be the best version of this. I'd be very interested." }
 ];
 
 /* ---- THE ASK: edit these ---- */
-const NO_LABELS = ["No","You sure?","Really?","Think about it","Last chance","It's moving, isn't it","Fine, one more","Please"];
+const NO_LABELS = ["No","You sure?","Really?","Think about it","Last chance","It's moving, isn't it","This is more effort than Everton put in","Please"];
 const DATE_TYPES = [
-  {e:"☕",t:"Coffee"},{e:"🍝",t:"Food somewhere"},
-  {e:"🎬",t:"Cinema"},{e:"🚗",t:"Drive, no plan"},
-  {e:"🚶",t:"Walk and talk"},{e:"🎲",t:"You pick"}
+  {e:"☕",t:"Coffee"},{e:"🎬",t:"Cinema"},
+  {e:"🚶",t:"General dilly-dallying"},{e:"🍝",t:"Food somewhere"},
+  {e:"🥊",t:"Watch the fights"},{e:"🎲",t:"You pick"}
 ];
 const WHENS = [
   {e:"⚡",t:"This week"},{e:"📅",t:"The weekend"},
@@ -377,11 +403,12 @@ function buildDeck(){
   done.classList.remove('show');
   document.getElementById('deckControls').style.visibility='visible';
   order=[];
-  CARDS.forEach((txt,i)=>{
+  CARDS.forEach((card,i)=>{
     const c=document.createElement('div');
-    c.className='card';
-    c.innerHTML=`<div class="num">${String(i+1).padStart(2,'0')} / ${String(CARDS.length).padStart(2,'0')}</div>
-      <div class="body">${txt}</div><div class="stamp yes">LIKE</div><div class="stamp no">NOPE</div>`;
+    c.className='card'+(card.img?' has-img':'');
+    const shot = card.img ? `<img class="shot" src="img/${card.img}" alt="" loading="lazy">` : '';
+    c.innerHTML=`${shot}<div class="num">${String(i+1).padStart(2,'0')} / ${String(CARDS.length).padStart(2,'0')}</div>
+      <div class="body">${card.t}</div><div class="stamp yes">LIKE</div><div class="stamp no">NOPE</div>`;
     deck.appendChild(c); order.push(c);
   });
   order.reverse(); layout();
@@ -395,9 +422,9 @@ function layout(){
     c.style.transition='transform .3s, opacity .3s';
   });
 }
-function top(){ return order[order.length-1]; }
+function topCard(){ return order[order.length-1]; }
 function fly(dir){
-  const c=top(); if(!c) return;
+  const c=topCard(); if(!c) return;
   c.style.transition='transform .45s cubic-bezier(.3,.8,.4,1), opacity .45s';
   c.style.transform=`translate(${dir*460}px,-60px) rotate(${dir*28}deg)`;
   c.style.opacity='0';
@@ -410,7 +437,7 @@ function fly(dir){
 }
 let startX=0,dragging=false,active=null;
 deck.addEventListener('pointerdown',e=>{
-  active=top(); if(!active||!active.contains(e.target))return;
+  active=topCard(); if(!active||!active.contains(e.target))return;
   dragging=true;startX=e.clientX;
   active.style.transition='none';active.setPointerCapture(e.pointerId);
 });
